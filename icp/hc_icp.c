@@ -278,7 +278,7 @@ icp_err_t icp_read_mem(icp_area_t area, uint16_t addr, uint8_t *buf, size_t n) {
 }
 
 static bool is_ours(uint32_t id) {
-    return id == ICP_IDCODE_LE || id == ICP_IDCODE_BE;
+    return id == ICP_IDCODE_LE || id == ICP_IDCODE_BE || id == ICP_IDCODE_ALT;
 }
 
 static void log_id(icp_entry_log_t *log, uint32_t id) {

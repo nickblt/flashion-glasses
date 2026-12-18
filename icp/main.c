@@ -134,8 +134,10 @@ static bool connect(bool halt) {
         fail("entry", e);
         return false;
     }
-    printf("IDCODE %08lX (%s byte order)\n", (unsigned long)id,
-           id == ICP_IDCODE_LE ? "little-endian" : "big-endian");
+    printf("IDCODE %08lX (%s)\n", (unsigned long)id,
+           id == ICP_IDCODE_LE  ? "little-endian byte order" :
+           id == ICP_IDCODE_ALT ? "HC89S003A variant" :
+                                  "big-endian byte order");
     if (!halt) return true;
     if (cfg.unlock == ICP_UNLOCK_FACTORY_KEY) printf("unlocking with the factory key\n");
     e = icp_unlock_and_halt(cfg.unlock, cfg.password);

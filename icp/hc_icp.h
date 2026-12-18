@@ -37,6 +37,13 @@ typedef enum {
 #define ICP_IDCODE_LE  0x736A6808u
 #define ICP_IDCODE_BE  0x08686A73u
 
+// A variant: one pair of glasses answers 0x736A6815, stable at 50/100/400 kHz
+// (first read 0x736A6800, as on the HC89S003A). Same 736A68 family prefix;
+// the low byte suggests another revision. Confirmed on that pair: factory-key
+// unlock, halt, erase/program/verify of user ROM, and the example firmware
+// runs on it.
+#define ICP_IDCODE_ALT 0x736A6815u
+
 typedef enum { ICP_AREA_CODE, ICP_AREA_OPTION } icp_area_t;
 
 typedef enum { ICP_ENTRY_POWER, ICP_ENTRY_RST } icp_entry_t;
